@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N.S.S.C WORLD</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #1c2841, #0f1626 60%, #090d16 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            color: #ffffff;
+        }
+
+        /* 3D Floating Spheres */
+        .sphere {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 1;
+            animation: float 8s ease-in-out infinite;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 1. Secret Trigger Blue Sphere (সরাসরি নির্দিষ্ট লিংকে যাবে) */
+        .sphere-blue-top {
+            width: 240px;
+            height: 240px;
+            top: 6%;
+            right: 22%;
+            background: radial-gradient(circle at 30% 30%, #68c8ff, #1b6ca8 55%, #0a2942 100%);
+            box-shadow: 0 20px 50px rgba(27, 108, 168, 0.4);
+            cursor: default;
+            z-index: 5;
+        }
+
+        .sphere-purple-left {
+            width: 140px;
+            height: 140px;
+            top: 42%;
+            left: 18%;
+            background: radial-gradient(circle at 30% 30%, #f3b8ff, #9b51e0 55%, #3c1463 100%);
+            box-shadow: 0 15px 40px rgba(155, 81, 224, 0.4);
+            animation-delay: 2s;
+            pointer-events: none;
+        }
+
+        .sphere-purple-right {
+            width: 220px;
+            height: 220px;
+            bottom: 14%;
+            right: 16%;
+            background: radial-gradient(circle at 30% 30%, #d896ff, #7b2cbf 55%, #240046 100%);
+            box-shadow: 0 20px 50px rgba(123, 44, 191, 0.4);
+            animation-delay: 4s;
+            pointer-events: none;
+        }
+
+        .sphere-blue-bottom {
+            width: 180px;
+            height: 180px;
+            bottom: 8%;
+            left: 28%;
+            background: radial-gradient(circle at 30% 30%, #56ccf2, #2f80ed 55%, #0c2442 100%);
+            box-shadow: 0 15px 40px rgba(47, 128, 237, 0.4);
+            animation-delay: 1s;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.03); }
+        }
+
+        /* Main Container */
+        .main-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        /* Welcome Typography */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .welcome-sub {
+            font-size: 0.95rem;
+            letter-spacing: 5px;
+            color: #a3bffa;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .welcome-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ffffff, #90cdf4, #d6bcfa, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite;
+            text-shadow: 0 0 30px rgba(144, 205, 244, 0.3);
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphism Login Card */
+        .glass-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 28px;
+            color: #f8fafc;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(68, 83, 130, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-field::placeholder {
+            color: #cbd5e1;
+        }
+
+        .input-field:focus {
+            background: rgba(82, 100, 156, 0.6);
+            border-color: rgba(147, 197, 253, 0.6);
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.25);
+        }
+
+        /* Show/Hide Password Toggle */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: #ffffff;
+        }
+
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: rgba(74, 92, 148, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: rgba(99, 122, 194, 0.9);
+            box-shadow: 0 8px 20px rgba(74, 92, 148, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Error & Success Messages */
+        .message-box {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.88rem;
+            min-height: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .error-msg {
+            color: #fca5a5;
+            animation: shake 0.4s ease;
+        }
+
+        .success-msg {
+            color: #6ee7b7;
+            font-weight: 500;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        /* Success Overlay Animation */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.92);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(147, 197, 253, 0.2);
+            border-top-color: #60a5fa;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 18px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 2. Invisible Secret Trigger Zone (নিচের ডান কোণায় নাম লিখে লিংক খোলার সিস্টেম) */
+        #secret-zone {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 85px;
+            height: 85px;
+            background: transparent;
+            cursor: default;
+            z-index: 50;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .welcome-title { font-size: 1.85rem; }
+            .glass-card { padding: 32px 24px; }
+            .sphere-blue-top { width: 160px; height: 160px; right: 5%; }
+            .sphere-purple-left { width: 100px; height: 100px; left: 5%; }
+            .sphere-purple-right { width: 150px; height: 150px; right: 5%; }
+            .sphere-blue-bottom { width: 130px; height: 130px; left: 10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background 3D Spheres -->
+    <div class="sphere sphere-blue-top" id="secret-blue-sphere"></div>
+    <div class="sphere sphere-purple-left"></div>
+    <div class="sphere sphere-purple-right"></div>
+    <div class="sphere sphere-blue-bottom"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <div class="welcome-header">
+            <div class="welcome-sub">WELCOME TO</div>
+            <h1 class="welcome-title">N.S.S.C WORLD</h1>
+        </div>
+
+        <div class="glass-card">
+            <h2 class="card-title">Sign In</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" class="input-field" placeholder="Username" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" class="input-field" placeholder="Password" required>
+                    <button type="button" class="toggle-password" id="togglePassword">Show</button>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <div id="messageBox" class="message-box"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Success Animation Screen -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="loader-ring"></div>
+        <h3 style="letter-spacing: 2px; font-weight: 500;">ACCESS GRANTED</h3>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 6px;">Entering N.S.S.C WORLD...</p>
+    </div>
+
+    <!-- Invisible Secret Gesture Area (Bottom-Right Corner) -->
+    <div id="secret-zone"></div>
+
+    <script>
+        // 1. Show / Hide Password Logic
+        const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('togglePassword');
+
+        togglePasswordBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            togglePasswordBtn.textContent = isPassword ? 'Hide' : 'Show';
+        });
+
+        // 2. Login System Logic
+        const loginForm = document.getElementById('loginForm');
+        const messageBox = document.getElementById('messageBox');
+        const successOverlay = document.getElementById('successOverlay');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = passwordInput.value.trim();
+
+            messageBox.className = 'message-box';
+            messageBox.textContent = '';
+
+            if (user === 'admin' && pass === '1234') {
+                messageBox.classList.add('success-msg');
+                messageBox.textContent = 'Login Successful!';
+                
+                setTimeout(() => {
+                    successOverlay.classList.add('active');
+                }, 400);
+
+                setTimeout(() => {
+                    window.location.href = 'home.html'; 
+                }, 2000);
+            } else {
+                messageBox.classList.add('error-msg');
+                messageBox.textContent = 'Invalid Username or Password!';
+            }
+        });
+
+        // 3A. Direct Secret Redirect on Top Blue Sphere (২ সেকেন্ডে ৫ বার ক্লিক)
+        const secretSphere = document.getElementById('secret-blue-sphere');
+        let sphereClickCount = 0;
+        let sphereClickTimer = null;
+
+        // এখানে নীল বলটির সরাসরি লিংক বসাবেন
+        const TARGET_SECRET_URL = 'https://example.com';
+
+        secretSphere.addEventListener('click', () => {
+            sphereClickCount++;
+
+            if (sphereClickCount === 1) {
+                sphereClickTimer = setTimeout(() => {
+                    sphereClickCount = 0;
+                }, 2000);
+            }
+
+            if (sphereClickCount === 5) {
+                clearTimeout(sphereClickTimer);
+                sphereClickCount = 0;
+                window.location.href = TARGET_SECRET_URL;
+            }
+        });
+
+        // 3B. Bottom-Right Corner Secret Navigation (২ সেকেন্ডে ৫ বার ক্লিক -> নাম লিখে ওপেন)
+        const secretZone = document.getElementById('secret-zone');
+        let cornerClickCount = 0;
+        let cornerClickTimer = null;
+
+        const secretRoutes = {
+            'galaxy': 'galaxy.html',
+            'gallery': 'gallery.html',
+            'wanderlens': 'wanderlens.html'
+        };
+
+        secretZone.addEventListener('click', () => {
+            cornerClickCount++;
+
+            if (cornerClickCount === 1) {
+                cornerClickTimer = setTimeout(() => {
+                    cornerClickCount = 0;
+                }, 2000);
+            }
+
+            if (cornerClickCount === 5) {
+                clearTimeout(cornerClickTimer);
+                cornerClickCount = 0;
+
+                const destination = prompt('Enter Secret Destination Name:');
+                if (destination) {
+                    const cleanName = destination.trim().toLowerCase();
+                    if (secretRoutes[cleanName]) {
+                        window.location.href = secretRoutes[cleanName];
+                    } else {
+                        alert('Access Denied: Unknown Destination.');
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
