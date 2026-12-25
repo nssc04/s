@@ -4,1062 +4,823 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b16">
 <title>N.S.S.C WORLD</title>
 
-<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-:root {
-    --blue: #58a6ff;
-    --purple: #9b6dff;
-    --bg: #080b16;
-    --glass: rgba(19, 25, 44, 0.76);
-}
-
-html, body {
-    min-height: 100%;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
     min-height: 100vh;
+    background: radial-gradient(circle at top left, #1c2841, #0f1626 60%, #090d16 100%);
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     overflow-x: hidden;
-    padding: 25px 15px;
-    font-family: 'Poppins', sans-serif;
+    position: relative;
     color: #fff;
-    background:
-        radial-gradient(ellipse at 15% 15%, rgba(44, 87, 180, .22), transparent 38%),
-        radial-gradient(ellipse at 85% 80%, rgba(116, 55, 190, .20), transparent 40%),
-        #080b16;
 }
 
-/* Background atmosphere */
-.ambient {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 1;
-}
-
-.orb {
+/* FLOATING SPHERES */
+.sphere {
     position: absolute;
     border-radius: 50%;
-    filter: blur(1px);
-    opacity: .55;
-    animation: float 12s ease-in-out infinite;
+    z-index: 1;
+    animation: float 8s ease-in-out infinite;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
 }
 
-.orb.one {
-    width: 190px;
-    height: 190px;
-    top: 8%;
-    left: 7%;
-    background: radial-gradient(circle at 30% 30%, #83c5ff, #2948a0 50%, transparent 75%);
-    box-shadow: 0 0 75px rgba(55, 120, 255, .25);
-}
-
-.orb.two {
-    width: 125px;
-    height: 125px;
-    bottom: 10%;
-    right: 9%;
-    background: radial-gradient(circle at 30% 30%, #d4a4ff, #7139a9 55%, transparent 75%);
-    animation-delay: -3s;
-}
-
-/* Blue secret sphere */
-.orb.three {
-    width: 85px;
-    height: 85px;
-    top: 16%;
-    right: 16%;
-    background: radial-gradient(circle at 30% 30%, #91f2ff, #2866a5 60%, transparent 80%);
-    animation-delay: -5s;
-    pointer-events: auto;
-    cursor: pointer;
+.sphere-blue-top {
+    width: 240px;
+    height: 240px;
+    top: 6%;
+    right: 22%;
+    background: radial-gradient(circle at 30% 30%, #68c8ff, #1b6ca8 55%, #0a2942 100%);
+    box-shadow: 0 20px 50px rgba(27,108,168,.4);
+    cursor: default;
     z-index: 5;
 }
 
-.orb.four {
-    width: 100px;
-    height: 100px;
-    bottom: 18%;
-    left: 13%;
-    background: radial-gradient(circle at 30% 30%, #b89aff, #49308f 60%, transparent 80%);
-    animation-delay: -7s;
+.sphere-purple-left {
+    width: 140px;
+    height: 140px;
+    top: 42%;
+    left: 18%;
+    background: radial-gradient(circle at 30% 30%, #f3b8ff, #9b51e0 55%, #3c1463 100%);
+    box-shadow: 0 15px 40px rgba(155,81,224,.4);
+    animation-delay: 2s;
+    pointer-events: none;
+}
+
+.sphere-purple-right {
+    width: 220px;
+    height: 220px;
+    bottom: 14%;
+    right: 16%;
+    background: radial-gradient(circle at 30% 30%, #d896ff, #7b2cbf 55%, #240046 100%);
+    box-shadow: 0 20px 50px rgba(123,44,191,.4);
+    animation-delay: 4s;
+    pointer-events: none;
+}
+
+.sphere-blue-bottom {
+    width: 180px;
+    height: 180px;
+    bottom: 8%;
+    left: 28%;
+    background: radial-gradient(circle at 30% 30%, #56ccf2, #2f80ed 55%, #0c2442 100%);
+    box-shadow: 0 15px 40px rgba(47,128,237,.4);
+    animation-delay: 1s;
+    pointer-events: none;
 }
 
 @keyframes float {
-    0%, 100% {
-        transform: translateY(0) translateX(0) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-22px) translateX(10px) rotate(8deg);
-    }
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.03); }
 }
 
-/* Main wrapper */
+/* MAIN CONTENT */
 .main-wrapper {
     position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 440px;
-}
-
-/* Login card */
-.login-card {
-    position: relative;
-    width: 100%;
-    padding: 43px 35px 35px;
-    border: 1px solid rgba(150, 180, 255, .20);
-    border-radius: 25px;
-    background: var(--glass);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    box-shadow:
-        0 25px 80px rgba(0, 0, 0, .48),
-        inset 0 1px 0 rgba(255,255,255,.08),
-        0 0 35px rgba(76, 117, 255, .08);
-    animation: appear .8s ease both;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(22px) scale(.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.logo-area {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.logo-icon {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 18px;
+    z-index: 10;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    border-radius: 22px;
-    font-size: 32px;
-    background: linear-gradient(135deg, rgba(88,166,255,.22), rgba(155,109,255,.22));
-    border: 1px solid rgba(145,170,255,.32);
-    box-shadow: 0 0 35px rgba(88,166,255,.15);
+    width: 100%;
+    max-width: 460px;
+    padding: 20px;
 }
 
-.logo-area h1 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(24px, 6vw, 30px);
-    font-weight: 800;
-    letter-spacing: 2px;
-    background: linear-gradient(100deg, #ffffff, #9ccaff, #c6a4ff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.logo-area p {
-    margin-top: 9px;
-    color: #8995b3;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-.welcome {
+.welcome-header {
     text-align: center;
-    margin-bottom: 27px;
+    margin-bottom: 25px;
+    animation: fadeInDown 1.2s ease-out;
 }
 
-.welcome h2 {
-    font-size: 19px;
-    font-weight: 600;
-    color: #f3f5ff;
-}
-
-.welcome p {
-    color: #8994ad;
-    font-size: 12px;
-    margin-top: 7px;
-}
-
-/* Form */
-.form-group {
-    margin-bottom: 19px;
-}
-
-.form-group label {
-    display: block;
-    color: #c5cce0;
-    font-size: 12px;
-    margin-bottom: 9px;
+.welcome-sub {
+    font-size: .95rem;
+    letter-spacing: 5px;
+    color: #a3bffa;
+    text-transform: uppercase;
+    margin-bottom: 5px;
     font-weight: 500;
 }
 
-.input-wrap {
-    position: relative;
+.welcome-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg,#fff,#90cdf4,#d6bcfa,#fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 4s linear infinite;
+    text-shadow: 0 0 30px rgba(144,205,244,.3);
 }
 
-.input-wrap input {
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.glass-card {
     width: 100%;
-    height: 52px;
-    border-radius: 12px;
-    outline: none;
-    border: 1px solid rgba(143, 163, 213, .20);
-    background: rgba(5, 10, 25, .55);
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0 25px 50px rgba(0,0,0,.45);
+    animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-title {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 28px;
+    color: #f8fafc;
+    letter-spacing: .5px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(68,83,130,.45);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
     color: #fff;
-    padding: 0 45px 0 15px;
-    font-family: inherit;
-    font-size: 13px;
-    transition: .25s ease;
+    font-size: .95rem;
+    outline: none;
+    transition: all .3s ease;
 }
 
-.input-wrap input::placeholder {
-    color: #64708c;
+.input-field::placeholder { color: #cbd5e1; }
+
+.input-field:focus {
+    background: rgba(82,100,156,.6);
+    border-color: rgba(147,197,253,.6);
+    box-shadow: 0 0 15px rgba(96,165,250,.25);
 }
 
-.input-wrap input:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(88,166,255,.10);
-}
-
-.input-icon {
+.toggle-password {
     position: absolute;
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #8794b5;
-    font-size: 16px;
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: .8rem;
+    cursor: pointer;
 }
 
-#togglePassword {
-    cursor: pointer;
-    user-select: none;
-}
+.toggle-password:hover { color: #fff; }
 
 .login-btn {
-    position: relative;
     width: 100%;
-    height: 52px;
-    margin-top: 8px;
-    border: none;
-    border-radius: 12px;
+    padding: 14px;
+    margin-top: 10px;
+    background: rgba(74,92,148,.75);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
     cursor: pointer;
-    color: white;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    background: linear-gradient(110deg, #2879dc, #7651d5);
-    box-shadow: 0 9px 25px rgba(66, 100, 220, .25);
-    transition: .25s ease;
+    transition: all .3s ease;
 }
 
 .login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 13px 30px rgba(88, 125, 255, .35);
-}
-
-.login-btn:active {
-    transform: scale(.98);
+    background: rgba(99,122,194,.9);
+    box-shadow: 0 8px 20px rgba(74,92,148,.5);
+    transform: translateY(-1px);
 }
 
 .login-btn:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-    transform: none;
+    opacity: .6;
+    cursor: wait;
 }
 
 .message-box {
-    display: none;
-    margin-top: 17px;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 12px;
+    margin-top: 15px;
     text-align: center;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+    font-size: .88rem;
+    min-height: 20px;
 }
 
-.message-box.error {
-    display: block;
-    color: #ff9eaa;
-    background: rgba(255, 70, 95, .10);
-    border: 1px solid rgba(255, 70, 95, .20);
+.error-msg {
+    color: #fca5a5;
+    animation: shake .4s ease;
 }
 
-.message-box.success {
-    display: block;
-    color: #8ef0c0;
-    background: rgba(40, 220, 140, .10);
-    border: 1px solid rgba(40, 220, 140, .20);
+.success-msg {
+    color: #6ee7b7;
+    font-weight: 500;
 }
 
-.footer-text {
-    margin-top: 27px;
-    text-align: center;
-    color: #65718d;
-    font-size: 10px;
-    letter-spacing: 1px;
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
 }
 
-/* Success overlay */
+/* SUCCESS OVERLAY */
 .success-overlay {
     position: fixed;
     inset: 0;
-    z-index: 20;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(3, 6, 15, .88);
+    background: rgba(9,13,22,.92);
     backdrop-filter: blur(15px);
-}
-
-.success-overlay.show {
+    z-index: 100;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease;
 }
 
-.success-box {
-    width: 100%;
-    max-width: 350px;
-    padding: 35px 25px;
-    text-align: center;
-    border: 1px solid rgba(100, 190, 255, .3);
-    border-radius: 22px;
-    background: #111a30;
-    box-shadow: 0 0 60px rgba(65, 125, 255, .15);
-    animation: appear .4s ease;
+.success-overlay.active {
+    opacity: 1;
+    pointer-events: all;
 }
 
-.success-symbol {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 18px;
-    display: grid;
-    place-items: center;
+.loader-ring {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(147,197,253,.2);
+    border-top-color: #60a5fa;
     border-radius: 50%;
-    background: rgba(50, 220, 145, .12);
-    border: 1px solid rgba(50, 220, 145, .4);
-    color: #62e9ae;
-    font-size: 30px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 18px;
 }
 
-.success-box h2 {
-    font-size: 20px;
-    margin-bottom: 9px;
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
-.success-box p {
-    font-size: 12px;
-    color: #9aa8c6;
-}
-
-/* Hidden corner zone */
-#corner-zone {
+/* HIDDEN CORNER TRIGGER */
+#secret-zone {
     position: fixed;
+    bottom: 0;
+    right: 0;
     width: 85px;
     height: 85px;
-    right: 0;
-    bottom: 0;
-    z-index: 50;
     background: transparent;
     cursor: default;
+    z-index: 50;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Secret modal */
+/* SECRET DIRECTORY MODAL */
 .secret-modal {
     position: fixed;
     inset: 0;
-    z-index: 60;
-    display: none;
-    justify-content: center;
+    z-index: 200;
+    display: flex;
     align-items: center;
-    padding: 20px;
-    background: rgba(3, 6, 15, .85);
-    backdrop-filter: blur(12px);
+    justify-content: center;
+    padding: 18px;
+    background: rgba(3,7,18,.82);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .3s ease;
 }
 
 .secret-modal.show {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 .secret-box {
     width: 100%;
-    max-width: 380px;
-    padding: 28px 24px;
-    border-radius: 20px;
-    background: #111a30;
-    border: 1px solid rgba(145, 170, 255, .3);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
-    animation: appear .35s ease;
+    max-width: 430px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 27px;
+    border-radius: 22px;
+    border: 1px solid rgba(147,197,253,.25);
+    background: linear-gradient(145deg,rgba(25,39,68,.98),rgba(10,16,31,.98));
+    box-shadow: 0 25px 80px rgba(0,0,0,.6), 0 0 35px rgba(59,130,246,.12);
+    transform: translateY(20px) scale(.97);
+    transition: .3s ease;
 }
 
-.secret-box h3 {
-    font-size: 16px;
-    letter-spacing: 1px;
-    color: #9ccaff;
-    margin-bottom: 14px;
+.secret-modal.show .secret-box {
+    transform: translateY(0) scale(1);
+}
+
+.secret-heading {
     text-align: center;
-}
-
-.secret-box input {
-    width: 100%;
-    height: 46px;
-    border-radius: 10px;
-    border: 1px solid rgba(143, 163, 213, .25);
-    background: rgba(5, 10, 25, .65);
-    color: #fff;
-    padding: 0 14px;
-    font-size: 13px;
-    outline: none;
-    margin-bottom: 14px;
-}
-
-.secret-box input:focus {
-    border-color: var(--blue);
-}
-
-.secret-actions {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 16px;
-}
-
-.secret-btn {
-    flex: 1;
-    height: 42px;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    color: #fff;
-}
-
-.secret-btn.open {
-    background: linear-gradient(110deg, #2879dc, #7651d5);
-}
-
-.secret-btn.close {
-    background: rgba(255, 255, 255, .1);
-}
-
-/* Downloads */
-.download-section {
-    border-top: 1px solid rgba(255, 255, 255, .1);
-    padding-top: 14px;
-}
-
-.download-section p {
-    font-size: 11px;
-    color: #8995b3;
-    margin-bottom: 10px;
-    text-transform: uppercase;
+    margin-bottom: 7px;
+    font-family: 'Cinzel',serif;
+    font-size: 1.25rem;
     letter-spacing: 1px;
+    color: #dbeafe;
 }
 
-.dl-item {
+.secret-subtitle {
+    text-align: center;
+    font-size: .78rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.secret-search-wrap {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.secret-search {
+    width: 100%;
+    padding: 14px 16px 14px 43px;
+    border-radius: 12px;
+    border: 1px solid rgba(147,197,253,.22);
+    outline: none;
+    background: rgba(255,255,255,.07);
+    color: #fff;
+    font-size: .9rem;
+}
+
+.secret-search::placeholder { color: #94a3b8; }
+
+.secret-search:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 15px rgba(59,130,246,.18);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #93c5fd;
+    pointer-events: none;
+}
+
+.secret-results {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 9px;
+    max-height: 43vh;
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.secret-result-item {
+    width: 100%;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .08);
-    font-size: 12px;
+    padding: 14px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.09);
+    background: rgba(255,255,255,.055);
+    color: #e2e8f0;
+    cursor: pointer;
+    text-align: left;
+    transition: .2s ease;
 }
 
-.dl-link {
+.secret-result-item:hover {
+    background: rgba(59,130,246,.17);
+    border-color: rgba(96,165,250,.55);
+    transform: translateX(3px);
+}
+
+.secret-result-name {
+    font-size: .9rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.secret-open-text {
     flex-shrink: 0;
-    padding: 5px 12px;
-    border-radius: 6px;
-    background: rgba(88, 166, 255, .2);
-    color: #9ccaff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 11px;
+    font-size: .7rem;
+    color: #7dd3fc;
+    letter-spacing: .5px;
 }
 
-.dl-link:hover {
-    background: rgba(88, 166, 255, .35);
+.secret-empty {
+    padding: 22px 10px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: .85rem;
 }
 
-@media (max-width: 480px) {
-    body {
-        padding: 18px 14px;
-    }
-
-    .login-card {
-        padding: 34px 23px 27px;
-        border-radius: 21px;
-    }
-
-    .logo-area {
-        margin-bottom: 27px;
-    }
-
-    .logo-icon {
-        width: 63px;
-        height: 63px;
-        font-size: 28px;
-        border-radius: 19px;
-    }
-
-    .welcome h2 {
-        font-size: 17px;
-    }
-
-    .orb.one {
-        width: 130px;
-        height: 130px;
-    }
-
-    .orb.two {
-        width: 95px;
-        height: 95px;
-    }
+.secret-close {
+    width: 100%;
+    margin-top: 17px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 11px;
+    color: #cbd5e1;
+    background: rgba(255,255,255,.06);
+    cursor: pointer;
+    transition: .2s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-    }
+.secret-close:hover {
+    background: rgba(255,255,255,.12);
+}
+
+/* RESPONSIVE */
+@media (max-width:600px) {
+    .welcome-title { font-size: 1.85rem; }
+    .welcome-sub { font-size: .78rem; letter-spacing: 4px; }
+    .glass-card { padding: 32px 24px; }
+    .sphere-blue-top { width: 160px; height: 160px; right: 5%; }
+    .sphere-purple-left { width: 100px; height: 100px; left: 5%; }
+    .sphere-purple-right { width: 150px; height: 150px; right: 5%; }
+    .sphere-blue-bottom { width: 130px; height: 130px; left: 10%; }
+    .secret-box { padding: 23px 19px; }
+}
+
+@media (max-height:650px) {
+    body { justify-content: flex-start; }
+    .main-wrapper { margin: 25px auto; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Background -->
-<div class="ambient">
-    <div class="orb one"></div>
-    <div class="orb two"></div>
+<!-- BACKGROUND SPHERES -->
+<div class="sphere sphere-blue-top" id="secret-blue-sphere"></div>
+<div class="sphere sphere-purple-left"></div>
+<div class="sphere sphere-purple-right"></div>
+<div class="sphere sphere-blue-bottom"></div>
 
-    <!-- Blue sphere: click 5 times -->
-    <div class="orb three" id="secret-blue-sphere"></div>
-
-    <div class="orb four"></div>
-</div>
-
-<!-- Main login page -->
+<!-- MAIN LOGIN -->
 <div class="main-wrapper">
-    <main class="login-card">
 
-        <div class="logo-area">
-            <div class="logo-icon">✦</div>
-            <h1>N.S.S.C WORLD</h1>
-            <p>Private Vault • Secure Access</p>
-        </div>
+    <div class="welcome-header">
+        <div class="welcome-sub">WELCOME TO</div>
+        <h1 class="welcome-title">N.S.S.C WORLD</h1>
+    </div>
 
-        <div class="welcome">
-            <h2>Welcome to N.S.S.C WORLD</h2>
-            <p>Sign in to continue to your private space</p>
-        </div>
+    <div class="glass-card">
+        <h2 class="card-title">Sign In</h2>
 
         <form id="loginForm">
-
-            <div class="form-group">
-                <label for="username">EMAIL ADDRESS</label>
-                <div class="input-wrap">
-                    <input
-                        type="email"
-                        id="username"
-                        placeholder="Enter your email address"
-                        autocomplete="username"
-                        required
-                    >
-                    <span class="input-icon">✉</span>
-                </div>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="username"
+                    class="input-field"
+                    placeholder="Username"
+                    required
+                    autocomplete="username">
             </div>
 
-            <div class="form-group">
-                <label for="password">PASSWORD</label>
-                <div class="input-wrap">
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
-                    <span class="input-icon" id="togglePassword">◉</span>
-                </div>
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="password"
+                    class="input-field"
+                    placeholder="Password"
+                    required
+                    autocomplete="current-password">
+
+                <button type="button" class="toggle-password" id="togglePassword">
+                    Show
+                </button>
             </div>
 
             <button type="submit" class="login-btn" id="loginBtn">
-                <span id="buttonText">SECURE LOGIN</span>
+                Login
             </button>
 
             <div id="messageBox" class="message-box"></div>
-
         </form>
-
-        <div class="footer-text">
-            PRIVATE ACCESS ONLY • N.S.S.C WORLD
-        </div>
-
-    </main>
-</div>
-
-<!-- Login success overlay -->
-<div class="success-overlay" id="successOverlay">
-    <div class="success-box">
-        <div class="success-symbol">✓</div>
-        <h2>Access Verified</h2>
-        <p>Welcome back. Entering your private world...</p>
     </div>
 </div>
 
-<!-- Hidden bottom-right click zone -->
-<div id="corner-zone"></div>
+<!-- LOGIN SUCCESS SCREEN -->
+<div class="success-overlay" id="successOverlay">
+    <div class="loader-ring"></div>
+    <h3 style="letter-spacing:2px;font-weight:500;">ACCESS GRANTED</h3>
+    <p style="color:#94a3b8;font-size:.9rem;margin-top:6px;">
+        Entering N.S.S.C WORLD...
+    </p>
+</div>
 
-<!-- Secret modal and download system -->
+<!-- HIDDEN CORNER CLICK AREA -->
+<div id="secret-zone"></div>
+
+<!-- SECRET BOX DIRECTORY -->
 <div class="secret-modal" id="secretModal">
     <div class="secret-box">
 
-        <h3>✦ SECRET SYSTEM BOX</h3>
+        <h3 class="secret-heading">✦ SECRET BOX DIRECTORY</h3>
+        <p class="secret-subtitle">Search a box name to open its destination</p>
 
-        <input
-            type="text"
-            id="secretInput"
-            placeholder="Enter destination name..."
-            autocomplete="off"
-        >
-
-        <div class="secret-actions">
-            <button type="button" class="secret-btn open" id="secretOpenBtn">
-                Open
-            </button>
-
-            <button type="button" class="secret-btn close" id="secretCloseBtn">
-                Close
-            </button>
+        <div class="secret-search-wrap">
+            <span class="search-icon">⌕</span>
+            <input
+                type="text"
+                id="secretInput"
+                class="secret-search"
+                placeholder="Search box name..."
+                autocomplete="off">
         </div>
 
-        <div class="download-section">
-            <p>Quick Downloads</p>
-
-            <div class="dl-item">
-                <span>Vault Backup File</span>
-                <a href="#" class="dl-link" data-download="backup">
-                    Download
-                </a>
-            </div>
-
-            <div class="dl-item">
-                <span>Secret App / APK</span>
-                <a href="#" class="dl-link" data-download="apk">
-                    Download
-                </a>
-            </div>
+        <div class="secret-results" id="secretResults">
+            <div class="secret-empty">Search for a secret box...</div>
         </div>
+
+        <button type="button" class="secret-close" id="secretCloseBtn">
+            Close Directory
+        </button>
 
     </div>
 </div>
 
 <script>
-
 /* ======================================
-   FIREBASE CONFIGURATION
+   1. PASSWORD SHOW / HIDE
 ====================================== */
 
-const firebaseConfig = {
-    apiKey: "AIzaSyB57WstSg9_d0Hd_VqrxrmlB4a4Bywh4xs",
-    authDomain: "nssc-26e6e.firebaseapp.com",
-    projectId: "nssc-26e6e",
-    appId: "1:737403159853:web:19170a82ad954ed513ffa4",
-    measurementId: "G-95ZZTDJ632"
-};
+const passwordInput = document.getElementById('password');
+const togglePasswordBtn = document.getElementById('togglePassword');
 
-firebase.initializeApp(firebaseConfig);
+togglePasswordBtn.addEventListener('click', () => {
+    const isPassword = passwordInput.type === 'password';
 
-const auth = firebase.auth();
-
-
-/* ======================================
-   GOOGLE APPS SCRIPT URL
-====================================== */
-
-const APPS_SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycby-uZBIpqV3cis1QzNlOGqkZpuDLeDz90RhocyzSvRILNv-0LfU86-j-KY3Mi1M80r5cg/exec";
-
-
-/* ======================================
-   ELEMENTS
-====================================== */
-
-const loginForm = document.getElementById("loginForm");
-const usernameInput = document.getElementById("username");
-const passwordInput = document.getElementById("password");
-const loginBtn = document.getElementById("loginBtn");
-const buttonText = document.getElementById("buttonText");
-const messageBox = document.getElementById("messageBox");
-const successOverlay = document.getElementById("successOverlay");
-const togglePassword = document.getElementById("togglePassword");
-
-
-/* ======================================
-   PASSWORD SHOW / HIDE
-====================================== */
-
-togglePassword.addEventListener("click", function () {
-
-    const isPassword = passwordInput.type === "password";
-
-    passwordInput.type = isPassword ? "text" : "password";
-
-    togglePassword.textContent = isPassword ? "◎" : "◉";
+    passwordInput.type = isPassword ? 'text' : 'password';
+    togglePasswordBtn.textContent = isPassword ? 'Hide' : 'Show';
 });
 
 
 /* ======================================
-   MESSAGE FUNCTIONS
+   2. LOGIN SYSTEM
 ====================================== */
 
-function showMessage(message, type) {
+const loginForm = document.getElementById('loginForm');
+const messageBox = document.getElementById('messageBox');
+const successOverlay = document.getElementById('successOverlay');
+const loginBtn = document.getElementById('loginBtn');
 
-    messageBox.textContent = message;
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-    messageBox.className = "message-box " + type;
-}
+    const user = document.getElementById('username').value.trim();
+    const pass = passwordInput.value;
 
-function clearMessage() {
+    messageBox.className = 'message-box';
+    messageBox.textContent = '';
 
-    messageBox.textContent = "";
+    loginBtn.disabled = true;
 
-    messageBox.className = "message-box";
-}
+    if (user === 'admin' && pass === '1234') {
 
-function setLoading(isLoading) {
+        messageBox.classList.add('success-msg');
+        messageBox.textContent = 'Login Successful!';
 
-    loginBtn.disabled = isLoading;
+        setTimeout(() => {
+            successOverlay.classList.add('active');
+        }, 400);
 
-    buttonText.textContent = isLoading
-        ? "VERIFYING..."
-        : "SECURE LOGIN";
-}
+        setTimeout(() => {
+            window.location.href = 'home.html';
+        }, 2000);
+
+    } else {
+
+        messageBox.classList.add('error-msg');
+        messageBox.textContent = 'Invalid Username or Password!';
+
+        loginBtn.disabled = false;
+    }
+});
 
 
 /* ======================================
-   LOGIN SYSTEM
+   3. BLUE SPHERE SECRET REDIRECT
+   ৫ বার ক্লিক করলে নির্দিষ্ট লিংকে যাবে
 ====================================== */
 
-loginForm.addEventListener("submit", async function (event) {
+const secretSphere = document.getElementById('secret-blue-sphere');
 
-    event.preventDefault();
+let sphereClickCount = 0;
+let sphereClickTimer = null;
 
-    clearMessage();
+// নীল Sphere-এর জন্য নিজের লিংক এখানে বসাবে
+const TARGET_SECRET_URL = 'https://example.com';
 
-    const email = usernameInput.value.trim();
+secretSphere.addEventListener('click', () => {
 
-    const password = passwordInput.value;
+    sphereClickCount++;
 
-    if (!email || !password) {
+    if (sphereClickCount === 1) {
+        sphereClickTimer = setTimeout(() => {
+            sphereClickCount = 0;
+        }, 2000);
+    }
 
-        showMessage(
-            "Please enter your email and password.",
-            "error"
-        );
+    if (sphereClickCount >= 5) {
 
+        clearTimeout(sphereClickTimer);
+        sphereClickCount = 0;
+
+        if (TARGET_SECRET_URL && TARGET_SECRET_URL !== 'https://example.com') {
+            window.location.href = TARGET_SECRET_URL;
+        } else {
+            alert('Please add your secret destination link in the code.');
+        }
+    }
+});
+
+
+/* ======================================
+   4. SECRET BOX DIRECTORY
+   এখানে নতুন বক্সের নাম ও লিংক যোগ করবে
+====================================== */
+
+const SECRET_BOXES = [
+
+    {
+        name: "Galaxy",
+        url: "galaxy.html"
+    },
+
+    {
+        name: "Gallery",
+        url: "gallery.html"
+    },
+
+    {
+        name: "Wanderlens",
+        url: "wanderlens.html"
+    },
+
+    {
+        name: "Nijer File",
+        url: "https://script.google.com/macros/s/AKfycbxmAVbywxpFSzQBahkerA2L31TahyfOg1gfH36ioP8Shpn5Vzn5BTOnVIlChM2SAvY/exec?page=upload&box=19IsEkvIc2FPu9tDyDyYtOXXBhBSMlmg2&name=nijer%20file"
+    }
+
+];
+
+
+/* ======================================
+   5. SEARCH SYSTEM
+====================================== */
+
+const secretModal = document.getElementById('secretModal');
+const secretInput = document.getElementById('secretInput');
+const secretResults = document.getElementById('secretResults');
+const secretCloseBtn = document.getElementById('secretCloseBtn');
+
+function searchSecretBoxes() {
+
+    const searchText = secretInput.value.trim().toLowerCase();
+
+    secretResults.replaceChildren();
+
+    const matchedBoxes = SECRET_BOXES.filter(box =>
+        box.name.toLowerCase().includes(searchText)
+    );
+
+    if (matchedBoxes.length === 0) {
+
+        const empty = document.createElement('div');
+        empty.className = 'secret-empty';
+        empty.textContent = 'No matching box found.';
+
+        secretResults.appendChild(empty);
         return;
     }
 
-    setLoading(true);
+    matchedBoxes.forEach(box => {
 
-    try {
+        const item = document.createElement('div');
+        item.className = 'secret-result-item';
 
-        // Step 1: Firebase authentication
-        const userCredential =
-            await auth.signInWithEmailAndPassword(email, password);
+        const name = document.createElement('span');
+        name.className = 'secret-result-name';
+        name.textContent = '📦 ' + box.name;
 
-        const user = userCredential.user;
+        const openText = document.createElement('span');
+        openText.className = 'secret-open-text';
+        openText.textContent = 'OPEN →';
 
-        // Step 2: Get Firebase ID token
-        const idToken = await user.getIdToken(true);
+        item.append(name, openText);
 
-        // Step 3: Verify through Apps Script
-        const response = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
+        item.addEventListener('click', () => {
 
-            headers: {
-                "Content-Type": "text/plain;charset=utf-8"
-            },
+            const destination = box.url.trim();
 
-            body: JSON.stringify({
-                action: "verifyAdmin",
-                idToken: idToken
-            })
-        });
-
-        if (!response.ok) {
-
-            throw new Error(
-                "Server connection failed. HTTP " + response.status
-            );
-        }
-
-        const result = await response.json();
-
-        if (result && result.success === true) {
-
-            sessionStorage.setItem("nssc_token", idToken);
-
-            if (result.user) {
-
-                sessionStorage.setItem(
-                    "nssc_user",
-                    JSON.stringify(result.user)
-                );
+            if (!destination) {
+                alert('This box has no link yet.');
+                return;
             }
 
-            successOverlay.classList.add("show");
+            window.location.href = destination;
+        });
 
-            setTimeout(function () {
-
-                window.location.href = "home.html";
-
-            }, 1500);
-
-        } else {
-
-            await auth.signOut();
-
-            showMessage(
-                (result && (result.error || result.message))
-                    ? (result.error || result.message)
-                    : "You are not authorized to access this vault.",
-                "error"
-            );
-
-            setLoading(false);
-        }
-
-    } catch (error) {
-
-        console.error("Login error:", error);
-
-        let errorMessage = "Login failed. Please try again.";
-
-        if (
-            error.code === "auth/invalid-credential" ||
-            error.code === "auth/wrong-password" ||
-            error.code === "auth/user-not-found"
-        ) {
-
-            errorMessage = "Incorrect email or password.";
-
-        } else if (error.code === "auth/invalid-email") {
-
-            errorMessage = "Please enter a valid email address.";
-
-        } else if (error.code === "auth/too-many-requests") {
-
-            errorMessage = "Too many attempts. Please try again later.";
-
-        } else if (error.message) {
-
-            errorMessage = error.message;
-        }
-
-        showMessage(errorMessage, "error");
-
-        setLoading(false);
-    }
-});
-
-
-/* ======================================
-   1. BLUE SPHERE SECRET NAVIGATION
-   5 CLICKS = OPEN SECRET PAGE
-====================================== */
-
-let sphereClicks = 0;
-
-let sphereTimer;
-
-const SECRET_SPHERE_URL = "https://example.com";
-
-document
-    .getElementById("secret-blue-sphere")
-    .addEventListener("click", function () {
-
-        sphereClicks++;
-
-        clearTimeout(sphereTimer);
-
-        sphereTimer = setTimeout(function () {
-
-            sphereClicks = 0;
-
-        }, 2500);
-
-        if (sphereClicks >= 5) {
-
-            sphereClicks = 0;
-
-            window.location.href = SECRET_SPHERE_URL;
-        }
+        secretResults.appendChild(item);
     });
+}
+
+secretInput.addEventListener('input', searchSecretBoxes);
 
 
 /* ======================================
-   2. CORNER SECRET MODAL
-   5 CLICKS = OPEN SECRET BOX
+   6. OPEN / CLOSE SECRET DIRECTORY
 ====================================== */
 
-let cornerClicks = 0;
+function openSecretDirectory() {
 
-let cornerTimer;
+    secretInput.value = '';
 
-const secretModal = document.getElementById("secretModal");
+    secretModal.classList.add('show');
 
-const secretInput = document.getElementById("secretInput");
+    searchSecretBoxes();
 
-document
-    .getElementById("corner-zone")
-    .addEventListener("click", function () {
+    setTimeout(() => {
+        secretInput.focus();
+    }, 250);
+}
 
-        cornerClicks++;
+function closeSecretDirectory() {
+    secretModal.classList.remove('show');
+}
 
-        clearTimeout(cornerTimer);
+secretCloseBtn.addEventListener('click', closeSecretDirectory);
 
-        cornerTimer = setTimeout(function () {
-
-            cornerClicks = 0;
-
-        }, 2500);
-
-        if (cornerClicks >= 5) {
-
-            cornerClicks = 0;
-
-            secretInput.value = "";
-
-            secretModal.classList.add("show");
-
-            secretInput.focus();
-        }
-    });
-
-
-/* ======================================
-   CLOSE SECRET MODAL
-====================================== */
-
-document
-    .getElementById("secretCloseBtn")
-    .addEventListener("click", function () {
-
-        secretModal.classList.remove("show");
-    });
-
-
-/* ======================================
-   SECRET PAGE NAVIGATION
-====================================== */
-
-document
-    .getElementById("secretOpenBtn")
-    .addEventListener("click", function () {
-
-        const destination =
-            secretInput.value.trim().toLowerCase();
-
-        const pages = {
-            galaxy: "galaxy.html",
-            gallery: "gallery.html",
-            wanderlens: "wanderlens.html"
-        };
-
-        if (pages[destination]) {
-
-            window.location.href = pages[destination];
-
-        } else {
-
-            alert("Access Denied: Unknown Destination.");
-        }
-    });
-
-
-/* ======================================
-   CLOSE MODAL WHEN BACKGROUND CLICKED
-====================================== */
-
-secretModal.addEventListener("click", function (event) {
-
+secretModal.addEventListener('click', (event) => {
     if (event.target === secretModal) {
+        closeSecretDirectory();
+    }
+});
 
-        secretModal.classList.remove("show");
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeSecretDirectory();
     }
 });
 
 
 /* ======================================
-   QUICK DOWNLOAD LINKS
+   7. BOTTOM-RIGHT SECRET TRIGGER
+   ২ সেকেন্ডের মধ্যে ৫ বার ক্লিক
 ====================================== */
 
-// Replace these with your actual download URLs.
-const DOWNLOAD_LINKS = {
-    backup: "",
-    apk: ""
-};
+const secretZone = document.getElementById('secret-zone');
 
-document.querySelectorAll("[data-download]").forEach(function (link) {
+let cornerClickCount = 0;
+let cornerClickTimer = null;
 
-    link.addEventListener("click", function (event) {
+secretZone.addEventListener('click', () => {
 
-        const type = this.dataset.download;
+    cornerClickCount++;
 
-        const downloadUrl = DOWNLOAD_LINKS[type];
+    if (cornerClickCount === 1) {
+        cornerClickTimer = setTimeout(() => {
+            cornerClickCount = 0;
+        }, 2000);
+    }
 
-        if (!downloadUrl) {
+    if (cornerClickCount >= 5) {
 
-            event.preventDefault();
+        clearTimeout(cornerClickTimer);
+        cornerClickCount = 0;
 
-            alert(
-                "Download link has not been added yet. Please add the file URL in DOWNLOAD_LINKS."
-            );
-
-            return;
-        }
-
-        this.href = downloadUrl;
-
-        this.target = "_blank";
-
-        this.rel = "noopener noreferrer";
-    });
+        openSecretDirectory();
+    }
 });
 
 </script>
