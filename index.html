@@ -53,7 +53,7 @@ body {
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 0;
+    z-index: 1;
 }
 
 .orb {
@@ -62,6 +62,8 @@ body {
     filter: blur(1px);
     opacity: .55;
     animation: float 12s ease-in-out infinite;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .orb.one {
@@ -82,13 +84,17 @@ body {
     animation-delay: -3s;
 }
 
+/* Blue secret sphere */
 .orb.three {
-    width: 75px;
-    height: 75px;
-    top: 18%;
-    right: 18%;
+    width: 85px;
+    height: 85px;
+    top: 16%;
+    right: 16%;
     background: radial-gradient(circle at 30% 30%, #91f2ff, #2866a5 60%, transparent 80%);
     animation-delay: -5s;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 5;
 }
 
 .orb.four {
@@ -101,8 +107,12 @@ body {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-    50% { transform: translateY(-22px) translateX(10px) rotate(8deg); }
+    0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-22px) translateX(10px) rotate(8deg);
+    }
 }
 
 /* Main wrapper */
@@ -291,6 +301,7 @@ body {
     font-size: 12px;
     text-align: center;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .message-box.error {
@@ -367,27 +378,138 @@ body {
     color: #9aa8c6;
 }
 
-/* Hidden navigation areas */
-#secret-zone {
-    position: fixed;
-    width: 65px;
-    height: 65px;
-    left: 0;
-    bottom: 0;
-    z-index: 5;
-    cursor: pointer;
-    opacity: .01;
-}
-
+/* Hidden corner zone */
 #corner-zone {
     position: fixed;
-    width: 65px;
-    height: 65px;
+    width: 85px;
+    height: 85px;
     right: 0;
-    top: 0;
-    z-index: 5;
+    bottom: 0;
+    z-index: 50;
+    background: transparent;
+    cursor: default;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Secret modal */
+.secret-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(3, 6, 15, .85);
+    backdrop-filter: blur(12px);
+}
+
+.secret-modal.show {
+    display: flex;
+}
+
+.secret-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: #111a30;
+    border: 1px solid rgba(145, 170, 255, .3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+    animation: appear .35s ease;
+}
+
+.secret-box h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #9ccaff;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.secret-box input {
+    width: 100%;
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid rgba(143, 163, 213, .25);
+    background: rgba(5, 10, 25, .65);
+    color: #fff;
+    padding: 0 14px;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 14px;
+}
+
+.secret-box input:focus {
+    border-color: var(--blue);
+}
+
+.secret-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.secret-btn {
+    flex: 1;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
     cursor: pointer;
-    opacity: .01;
+    color: #fff;
+}
+
+.secret-btn.open {
+    background: linear-gradient(110deg, #2879dc, #7651d5);
+}
+
+.secret-btn.close {
+    background: rgba(255, 255, 255, .1);
+}
+
+/* Downloads */
+.download-section {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding-top: 14px;
+}
+
+.download-section p {
+    font-size: 11px;
+    color: #8995b3;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.dl-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .08);
+    font-size: 12px;
+}
+
+.dl-link {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(88, 166, 255, .2);
+    color: #9ccaff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.dl-link:hover {
+    background: rgba(88, 166, 255, .35);
 }
 
 @media (max-width: 480px) {
@@ -438,13 +560,18 @@ body {
 
 <body>
 
+<!-- Background -->
 <div class="ambient">
     <div class="orb one"></div>
     <div class="orb two"></div>
-    <div class="orb three"></div>
+
+    <!-- Blue sphere: click 5 times -->
+    <div class="orb three" id="secret-blue-sphere"></div>
+
     <div class="orb four"></div>
 </div>
 
+<!-- Main login page -->
 <div class="main-wrapper">
     <main class="login-card">
 
@@ -504,7 +631,7 @@ body {
     </main>
 </div>
 
-<!-- Success message -->
+<!-- Login success overlay -->
 <div class="success-overlay" id="successOverlay">
     <div class="success-box">
         <div class="success-symbol">✓</div>
@@ -513,11 +640,55 @@ body {
     </div>
 </div>
 
-<!-- Hidden click areas -->
-<div id="secret-zone" title="Secret"></div>
-<div id="corner-zone" title="Hidden navigation"></div>
+<!-- Hidden bottom-right click zone -->
+<div id="corner-zone"></div>
+
+<!-- Secret modal and download system -->
+<div class="secret-modal" id="secretModal">
+    <div class="secret-box">
+
+        <h3>✦ SECRET SYSTEM BOX</h3>
+
+        <input
+            type="text"
+            id="secretInput"
+            placeholder="Enter destination name..."
+            autocomplete="off"
+        >
+
+        <div class="secret-actions">
+            <button type="button" class="secret-btn open" id="secretOpenBtn">
+                Open
+            </button>
+
+            <button type="button" class="secret-btn close" id="secretCloseBtn">
+                Close
+            </button>
+        </div>
+
+        <div class="download-section">
+            <p>Quick Downloads</p>
+
+            <div class="dl-item">
+                <span>Vault Backup File</span>
+                <a href="#" class="dl-link" data-download="backup">
+                    Download
+                </a>
+            </div>
+
+            <div class="dl-item">
+                <span>Secret App / APK</span>
+                <a href="#" class="dl-link" data-download="apk">
+                    Download
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
 
 <script>
+
 /* ======================================
    FIREBASE CONFIGURATION
 ====================================== */
@@ -562,30 +733,40 @@ const togglePassword = document.getElementById("togglePassword");
 ====================================== */
 
 togglePassword.addEventListener("click", function () {
+
     const isPassword = passwordInput.type === "password";
 
     passwordInput.type = isPassword ? "text" : "password";
+
     togglePassword.textContent = isPassword ? "◎" : "◉";
 });
 
 
 /* ======================================
-   MESSAGE FUNCTION
+   MESSAGE FUNCTIONS
 ====================================== */
 
 function showMessage(message, type) {
+
     messageBox.textContent = message;
+
     messageBox.className = "message-box " + type;
 }
 
 function clearMessage() {
+
     messageBox.textContent = "";
+
     messageBox.className = "message-box";
 }
 
 function setLoading(isLoading) {
+
     loginBtn.disabled = isLoading;
-    buttonText.textContent = isLoading ? "VERIFYING..." : "SECURE LOGIN";
+
+    buttonText.textContent = isLoading
+        ? "VERIFYING..."
+        : "SECURE LOGIN";
 }
 
 
@@ -594,15 +775,22 @@ function setLoading(isLoading) {
 ====================================== */
 
 loginForm.addEventListener("submit", async function (event) {
+
     event.preventDefault();
 
     clearMessage();
 
     const email = usernameInput.value.trim();
+
     const password = passwordInput.value;
 
     if (!email || !password) {
-        showMessage("Please enter your email and password.", "error");
+
+        showMessage(
+            "Please enter your email and password.",
+            "error"
+        );
+
         return;
     }
 
@@ -611,22 +799,22 @@ loginForm.addEventListener("submit", async function (event) {
     try {
 
         // Step 1: Firebase authentication
-        const userCredential = await auth.signInWithEmailAndPassword(
-            email,
-            password
-        );
+        const userCredential =
+            await auth.signInWithEmailAndPassword(email, password);
 
         const user = userCredential.user;
 
         // Step 2: Get Firebase ID token
         const idToken = await user.getIdToken(true);
 
-        // Step 3: Verify user through Apps Script
+        // Step 3: Verify through Apps Script
         const response = await fetch(APPS_SCRIPT_URL, {
             method: "POST",
+
             headers: {
                 "Content-Type": "text/plain;charset=utf-8"
             },
+
             body: JSON.stringify({
                 action: "verifyAdmin",
                 idToken: idToken
@@ -634,38 +822,41 @@ loginForm.addEventListener("submit", async function (event) {
         });
 
         if (!response.ok) {
-            throw new Error("Server connection failed. HTTP " + response.status);
+
+            throw new Error(
+                "Server connection failed. HTTP " + response.status
+            );
         }
 
         const result = await response.json();
 
         if (result && result.success === true) {
 
-            // Save session information
             sessionStorage.setItem("nssc_token", idToken);
 
             if (result.user) {
+
                 sessionStorage.setItem(
                     "nssc_user",
                     JSON.stringify(result.user)
                 );
             }
 
-            // Show success screen
             successOverlay.classList.add("show");
 
-            // Go to home page
             setTimeout(function () {
+
                 window.location.href = "home.html";
+
             }, 1500);
 
         } else {
+
             await auth.signOut();
 
             showMessage(
-  (result && (result.error || result.message))
-    ? (result.error || result.message)
-
+                (result && (result.error || result.message))
+                    ? (result.error || result.message)
                     : "You are not authorized to access this vault.",
                 "error"
             );
@@ -679,75 +870,130 @@ loginForm.addEventListener("submit", async function (event) {
 
         let errorMessage = "Login failed. Please try again.";
 
-        if (error.code === "auth/invalid-credential" ||
+        if (
+            error.code === "auth/invalid-credential" ||
             error.code === "auth/wrong-password" ||
-            error.code === "auth/user-not-found") {
+            error.code === "auth/user-not-found"
+        ) {
+
             errorMessage = "Incorrect email or password.";
+
         } else if (error.code === "auth/invalid-email") {
+
             errorMessage = "Please enter a valid email address.";
+
         } else if (error.code === "auth/too-many-requests") {
+
             errorMessage = "Too many attempts. Please try again later.";
+
         } else if (error.message) {
+
             errorMessage = error.message;
         }
 
         showMessage(errorMessage, "error");
+
         setLoading(false);
     }
 });
 
 
 /* ======================================
-   HIDDEN SECRET ZONE
+   1. BLUE SPHERE SECRET NAVIGATION
+   5 CLICKS = OPEN SECRET PAGE
 ====================================== */
 
-let secretClicks = 0;
-let secretTimer;
+let sphereClicks = 0;
 
-document.getElementById("secret-zone").addEventListener("click", function () {
+let sphereTimer;
 
-    secretClicks++;
+const SECRET_SPHERE_URL = "https://example.com";
 
-    clearTimeout(secretTimer);
+document
+    .getElementById("secret-blue-sphere")
+    .addEventListener("click", function () {
 
-    secretTimer = setTimeout(function () {
-        secretClicks = 0;
-    }, 2500);
+        sphereClicks++;
 
-    if (secretClicks >= 5) {
-        secretClicks = 0;
+        clearTimeout(sphereTimer);
 
-        window.location.href = "https://script.google.com/macros/s/AKfycbxmAVbywxpFSzQBahkerA2L31TahyfOg1gfH36ioP8Shpn5Vzn5BTOnVIlChM2SAvY/exec?page=upload&box=19IsEkvIc2FPu9tDyDyYtOXXBhBSMlmg2&name=nijer%20file";
-    }
-});
+        sphereTimer = setTimeout(function () {
+
+            sphereClicks = 0;
+
+        }, 2500);
+
+        if (sphereClicks >= 5) {
+
+            sphereClicks = 0;
+
+            window.location.href = SECRET_SPHERE_URL;
+        }
+    });
 
 
 /* ======================================
-   HIDDEN CORNER NAVIGATION
+   2. CORNER SECRET MODAL
+   5 CLICKS = OPEN SECRET BOX
 ====================================== */
 
 let cornerClicks = 0;
+
 let cornerTimer;
 
-document.getElementById("corner-zone").addEventListener("click", function () {
+const secretModal = document.getElementById("secretModal");
 
-    cornerClicks++;
+const secretInput = document.getElementById("secretInput");
 
-    clearTimeout(cornerTimer);
+document
+    .getElementById("corner-zone")
+    .addEventListener("click", function () {
 
-    cornerTimer = setTimeout(function () {
-        cornerClicks = 0;
-    }, 2500);
+        cornerClicks++;
 
-    if (cornerClicks >= 5) {
+        clearTimeout(cornerTimer);
 
-        cornerClicks = 0;
+        cornerTimer = setTimeout(function () {
 
-        const destination = prompt(
-            "Enter destination:\n\nGalaxy\nGallery\nWanderlens"
-        );
+            cornerClicks = 0;
 
-        if (!destination) return;
+        }, 2500);
+
+        if (cornerClicks >= 5) {
+
+            cornerClicks = 0;
+
+            secretInput.value = "";
+
+            secretModal.classList.add("show");
+
+            secretInput.focus();
+        }
+    });
+
+
+/* ======================================
+   CLOSE SECRET MODAL
+====================================== */
+
+document
+    .getElementById("secretCloseBtn")
+    .addEventListener("click", function () {
+
+        secretModal.classList.remove("show");
+    });
+
+
+/* ======================================
+   SECRET PAGE NAVIGATION
+====================================== */
+
+document
+    .getElementById("secretOpenBtn")
+    .addEventListener("click", function () {
+
+        const destination =
+            secretInput.value.trim().toLowerCase();
 
         const pages = {
             galaxy: "galaxy.html",
@@ -755,15 +1001,67 @@ document.getElementById("corner-zone").addEventListener("click", function () {
             wanderlens: "wanderlens.html"
         };
 
-        const page = pages[destination.trim().toLowerCase()];
+        if (pages[destination]) {
 
-        if (page) {
-            window.location.href = page;
+            window.location.href = pages[destination];
+
         } else {
-            alert("Invalid destination.");
+
+            alert("Access Denied: Unknown Destination.");
         }
+    });
+
+
+/* ======================================
+   CLOSE MODAL WHEN BACKGROUND CLICKED
+====================================== */
+
+secretModal.addEventListener("click", function (event) {
+
+    if (event.target === secretModal) {
+
+        secretModal.classList.remove("show");
     }
 });
+
+
+/* ======================================
+   QUICK DOWNLOAD LINKS
+====================================== */
+
+// Replace these with your actual download URLs.
+const DOWNLOAD_LINKS = {
+    backup: "",
+    apk: ""
+};
+
+document.querySelectorAll("[data-download]").forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+
+        const type = this.dataset.download;
+
+        const downloadUrl = DOWNLOAD_LINKS[type];
+
+        if (!downloadUrl) {
+
+            event.preventDefault();
+
+            alert(
+                "Download link has not been added yet. Please add the file URL in DOWNLOAD_LINKS."
+            );
+
+            return;
+        }
+
+        this.href = downloadUrl;
+
+        this.target = "_blank";
+
+        this.rel = "noopener noreferrer";
+    });
+});
+
 </script>
 
 </body>
