@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N.S.S.C WORLD - Secure Vault</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #f8fafc;
+      min-height: 100vh;
+      /* লগইন যাচাই না হওয়া পর্যন্ত পেজ লুকানো থাকবে */
+      display: none; 
+    }
+
+    /* টপ নেভিগেশন বার */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .security-badge {
+      font-size: 0.75rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .logout-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    /* মেইন কন্টেইনার ও বক্স গ্রিড */
+    .container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .header-text {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header-text h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .header-text p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .vault-box {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .vault-box:hover {
+      transform: translateY(-6px);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.15);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .box-icon {
+      font-size: 2rem;
+    }
+
+    .lock-tag {
+      font-size: 0.72rem;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .vault-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+    }
+
+    .vault-box p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .box-footer {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">
+      N.S.S.C WORLD
+      <span class="security-badge">🔒 Encrypted Session</span>
+    </div>
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </nav>
+
+  <div class="container">
+    <div class="header-text">
+      <h1>Admin Control Vault</h1>
+      <p id="userEmailDisplay">Verifying identity...</p>
+    </div>
+
+    <div class="vault-grid">
+      <!-- ১ নম্বর বক্স: Gallery -->
+      <a href="https://script.google.com/macros/s/AKfycbxmAVbywxpFSzQBahkerA2L31TahyfOg1gfH36ioP8Shpn5Vzn5BTOnVIlChM2SAvY/exec" class="vault-box">
+        <div>
+          <div class="box-top">
+            <span class="box-icon">🖼️</span>
+            <span class="lock-tag">HIGH SECURITY</span>
+          </div>
+          <h2>Gallery</h2>
+          <p>Private high-resolution photos, DSLR shots, and secure media vault.</p>
+        </div>
+        <div class="box-footer">Open Vault →</div>
+      </a>
+
+      <!-- ২ নম্বর বক্স: Secure Documents (উদাহরণ) -->
+      <a href="#" class="vault-box" onclick="alert('এই সেকশনটি শীঘ্রই যুক্ত করা হবে!')">
+        <div>
+          <div class="box-top">
+            <span class="box-icon">📁</span>
+            <span class="lock-tag">HIGH SECURITY</span>
+          </div>
+          <h2>Secret Files</h2>
+          <p>Protected documents, backup archives, and confidential records.</p>
+        </div>
+        <div class="box-footer">Open Vault →</div>
+      </a>
+
+      <!-- ৩ নম্বর বক্স: Video Archive (উদাহরণ) -->
+      <a href="#" class="vault-box" onclick="alert('এই সেকশনটি শীঘ্রই যুক্ত করা হবে!')">
+        <div>
+          <div class="box-top">
+            <span class="box-icon">🎬</span>
+            <span class="lock-tag">HIGH SECURITY</span>
+          </div>
+          <h2>Video Vault</h2>
+          <p>Private 4K/8K video storage and restricted streaming links.</p>
+        </div>
+        <div class="box-footer">Open Vault →</div>
+      </a>
+
+      <!-- ৪ নম্বর বক্স: Admin Settings (উদাহরণ) -->
+      <a href="#" class="vault-box" onclick="alert('এই সেকশনটি শীঘ্রই যুক্ত করা হবে!')">
+        <div>
+          <div class="box-top">
+            <span class="box-icon">🛡️</span>
+            <span class="lock-tag">ADMIN ONLY</span>
+          </div>
+          <h2>System Logs</h2>
+          <p>Access control, security status, and activity monitoring.</p>
+        </div>
+        <div class="box-footer">Open Vault →</div>
+      </a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB57WstSg9_d0Hd_VqrxrmlB4a4Bywh4xs",
+      authDomain: "nssc-26e6e.firebaseapp.com",
+      projectId: "nssc-26e6e",
+      storageBucket: "nssc-26e6e.firebasestorage.app",
+      messagingSenderId: "737403159853",
+      appId: "1:737403159853:web:19170a82ad954ed513ffa4",
+      measurementId: "G-95ZZTDJ632"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // শুধুমাত্র অনুমোদিত অ্যাডমিন ইমেইল
+    const ALLOWED_ADMIN = "sayemchowdhuryzihad@gmail.com";
+
+    // সিকিউরিটি চেক: ইউজার লগইন করা আছে কি না
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email === ALLOWED_ADMIN) {
+        // লগইন সঠিক হলে তবেই পেজ দেখাবে
+        document.body.style.display = "block";
+        document.getElementById("userEmailDisplay").textContent = "Verified Admin: " + user.email;
+      } else {
+        // লগইন না থাকলে বা অন্য কেউ হলে সরাসরি লগইন পেজে ফেরত পাঠাবে
+        window.location.replace("index.html");
+      }
+    });
+
+    // লগআউট বাটন
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      signOut(auth).then(() => {
+        window.location.replace("index.html");
+      });
+    });
+  </script>
+
+</body>
+</html>
