@@ -569,32 +569,43 @@ body {
     </div>
 </div>
 
-<script>
-/* ======================================
-   1. PASSWORD SHOW / HIDE
-====================================== */
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyB57WstSg9_d0Hd_VqrxrmlB4a4Bywh4xs",
+    authDomain: "nssc-26e6e.firebaseapp.com",
+    projectId: "nssc-26e6e",
+    storageBucket: "nssc-26e6e.firebasestorage.app",
+    messagingSenderId: "737403159853",
+    appId: "1:737403159853:web:19170a82ad954ed513ffa4",
+    measurementId: "G-95ZZTDJ632"
+  };
 
-const passwordInput = document.getElementById('password');
-const togglePasswordBtn = document.getElementById('togglePassword');
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
 
-togglePasswordBtn.addEventListener('click', () => {
+  /* ================================================
+     1. PASSWORD SHOW / HIDE
+  ================================================ */
+  const passwordInput = document.getElementById('password');
+  const togglePasswordBtn = document.getElementById('togglePassword');
+
+  togglePasswordBtn.addEventListener('click', () => {
     const isPassword = passwordInput.type === 'password';
-
     passwordInput.type = isPassword ? 'text' : 'password';
     togglePasswordBtn.textContent = isPassword ? 'Hide' : 'Show';
-});
+  });
 
+  /* ================================================
+     2. FIREBASE LOGIN SYSTEM
+  ================================================ */
+  const loginForm = document.getElementById('loginForm');
+  const messageBox = document.getElementById('messageBox');
+  const successOverlay = document.getElementById('successOverlay');
+  const loginBtn = document.getElementById('loginBtn');
 
-/* ======================================
-   2. LOGIN SYSTEM
-====================================== */
-
-const loginForm = document.getElementById('loginForm');
-const messageBox = document.getElementById('messageBox');
-const successOverlay = document.getElementById('successOverlay');
-const loginBtn = document.getElementById('loginBtn');
-
-loginForm.addEventListener('submit', (e) => {
+  loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
     const user = document.getElementById('username').value.trim();
@@ -604,28 +615,29 @@ loginForm.addEventListener('submit', (e) => {
     messageBox.textContent = '';
 
     loginBtn.disabled = true;
+    loginBtn.textContent = 'Checking...';
 
-    if (user === 'admin' && pass === '1234') {
-
+    signInWithEmailAndPassword(auth, user, pass)
+      .then((userCredential) => {
         messageBox.classList.add('success-msg');
         messageBox.textContent = 'Login Successful!';
 
         setTimeout(() => {
-            successOverlay.classList.add('active');
+          successOverlay.classList.add('active');
         }, 400);
 
         setTimeout(() => {
-            window.location.href = 'home.html';
+          window.location.href = 'home.html';
         }, 2000);
-
-    } else {
-
+      })
+      .catch((error) => {
         messageBox.classList.add('error-msg');
         messageBox.textContent = 'Invalid Username or Password!';
-
         loginBtn.disabled = false;
-    }
-});
+        loginBtn.textContent = 'Login';
+      });
+  });
+
 
 
 /* ======================================
